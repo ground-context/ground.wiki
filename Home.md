@@ -1,0 +1,7 @@
+Welcome to the Ground wiki!
+
+* [[Getting Started|GettingStarted]]
+* [[Extending Ground|ExtendingGround]]
+* [API Documentation](http://www.ground-context.org/docs)
+* [Existing Issues](https://github.com/ground-context/ground/issues)
+* [Contribution Guidelines](https://github.com/ground-context/ground/blog/master/CONTRIBUTING.md)
