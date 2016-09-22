@@ -1,6 +1,6 @@
 Welcome to the Ground wiki!
 
-* [[Getting Started|GettingStarted]]
+* [[Getting Started|Getting-Started]]
 * [[Extending Ground|ExtendingGround]]
 * [API Documentation](http://www.ground-context.org/docs)
 * [Existing Issues](https://github.com/ground-context/ground/issues)
