@@ -36,11 +36,46 @@ This allows us to track commits as they are made, and we can use this informatio
 
 #### Set up
 
-**TODO: INSERT SETUP INSTRUCTIONS. DOCKER?**
+- Install Docker  
+- Run neo4j  
+`docker run --detach --publish=7474:7474 --publish=7687:7687 --volume=$HOME/neo4j/data:/data neo4j`  
+ - You might need to go to [neo4j](http://localhost:7474) and set your password to password  
+
+- Run Ground  
+`docker run --detach --publish=8080:8080 tarp/ground`  
+
+- Run Zookeeper and Kafka
+```bash
+CID=$(docker run --detach --publish 2181:2181 wurstmeister/zookeeper);
+zkip=$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' ${CID});
+docker run --detach --volume /var/run/docker.sock:/var/run/docker.sock \
+    --env KAFKA_ADVERTISED_HOST_NAME=localhost \
+    --env KAFKA_ZOOKEEPER_CONNECT=${zkip}:2181 \
+    --publish 9092:9092 wurstmeister/kafka
+```  
+**TODO: There might be a cleaner way of getting the zookeeper IP**
+
+- Start git parsing script
+```bash
+pip3 install requests kafka git
+python3 ground/plugins/github-plugin/parsegitlog.py
+```
+- Use the ground [kafka API](http://www.ground-context.org/ground/api/#!/kafka/sendKafkaMessage) to POST an example webhook payload  
+```bash 
+curl -X POST -H "Content-Type: application/json" -d <example_payload>  "http://localhost:8080/kafka/?topic=github&key=public-repo"`
+```  
+- Check [neo4j](http://localhost:7474) for the commits  
+```java
+MATCH (n)
+RETURN n;
+```
+
+
+
 
 ## Getting Started Scenario
 
-** TODO: EXPAND ON THIS ** 
+**TODO: EXPAND ON THIS** 
 
 1. Setup Ground server.
 2. Setup Kafka.
