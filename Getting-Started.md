@@ -46,8 +46,8 @@ This allows us to track commits as they are made, and we can use this informatio
 
 - Run Zookeeper and Kafka
 ```bash
-CID=$(docker run --detach --publish 2181:2181 wurstmeister/zookeeper);
-zkip=$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' ${CID});
+docker run --detach --name my-zoo --publish 2181:2181 wurstmeister/zookeeper;
+zkip=$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' my-zoo);
 docker run --detach --volume /var/run/docker.sock:/var/run/docker.sock \
     --env KAFKA_ADVERTISED_HOST_NAME=localhost \
     --env KAFKA_ZOOKEEPER_CONNECT=${zkip}:2181 \
