@@ -37,15 +37,25 @@ This allows us to track commits as they are made, and we can use this informatio
 #### Set up
 
 - [Install Docker](https://docs.docker.com/docker-for-mac/)  
-- Start neo4j  
-`docker run --detach --name neo --publish=7474:7474 --publish=7687:7687 --volume=$HOME/neo4j/data:/data neo4j`  
- - You might need to go to [neo4j](http://localhost:7474) and set your password to password  
+- Start neo4j (You might need to go to [neo4j](http://localhost:7474) and set your password to password)
+```bash
+docker run --detach --name neo --publish=7474:7474 \
+--publish=7687:7687 --volume=$HOME/neo4j/data:/data neo4j
+```  
+  
 - Start Zookeeper  
-`docker run --detach --name zookeeper jplock/zookeeper:3.4.6`
+```bash
+docker run --detach --name zookeeper jplock/zookeeper:3.4.6
+```
 - Start Kafka  
-`docker run --detach --name kafk --link zookeeper:zookeeper ches/kafka`
+```bash
+docker run --detach --name kafk --link zookeeper:zookeeper ches/kafka
+```
 - Start Ground  
-`docker run --detach --name ground --publish=8080:8080 --link neo:neo --link kafk:kafk tarp/ground`  
+```bash
+docker run --detach --name ground --publish=8080:8080 \
+--link neo:neo --link kafk:kafk tarp/ground
+```
 - Start git parsing script
 ```bash
 cd plugins/github-plugin
@@ -57,11 +67,14 @@ docker run -it --rm \
 python:alpine /bin/ash -c "apk add --update git; pip install gitpython requests kafka-python; python parsegitlog.py"
 ```   
 
-- Use the ground [kafka API](http://www.ground-context.org/ground/api/#!/kafka/sendKafkaMessage) to POST an example webhook payload  
+- Use the ground [kafka API](http://www.ground-context.org/ground/api/#!/kafka/sendKafkaMessage) to emulate a github webhook from a repo  
 ```bash 
-curl -X POST -H "Content-Type: application/json" -d <example_payload>  "http://localhost:8080/kafka/?topic=github&key=public-repo"`
+curl -X POST \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+-d '{"repository": {"git_url": "git://github.com/ground-context/ground.git"}}' \
+'http://localhost:8080/kafka?topic=github&key=ground'
 ```  
-**TODO: Provide example payload to send**
 - You can watch the kafka topic
 ```bash
 docker run --rm \
