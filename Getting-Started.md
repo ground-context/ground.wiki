@@ -36,34 +36,39 @@ This allows us to track commits as they are made, and we can use this informatio
 
 #### Set up
 
-- Install Docker  
-- Run neo4j  
-`docker run --detach --publish=7474:7474 --publish=7687:7687 --volume=$HOME/neo4j/data:/data neo4j`  
+- [Install Docker](https://docs.docker.com/docker-for-mac/)  
+- Start neo4j  
+`docker run --detach --name neo --publish=7474:7474 --publish=7687:7687 --volume=$HOME/neo4j/data:/data neo4j`  
  - You might need to go to [neo4j](http://localhost:7474) and set your password to password  
-
-- Run Ground  
-`docker run --detach --publish=8080:8080 tarp/ground`  
-
-- Run Zookeeper and Kafka
-```bash
-docker run --detach --name my-zoo --publish 2181:2181 wurstmeister/zookeeper;
-zkip=$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' my-zoo);
-docker run --detach --volume /var/run/docker.sock:/var/run/docker.sock \
-    --env KAFKA_ADVERTISED_HOST_NAME=localhost \
-    --env KAFKA_ZOOKEEPER_CONNECT=${zkip}:2181 \
-    --publish 9092:9092 wurstmeister/kafka
-```  
-**TODO: There might be a cleaner way of getting the zookeeper IP**
-
+- Start Zookeeper  
+`docker run --detach --name zookeeper jplock/zookeeper:3.4.6`
+- Start Kafka  
+`docker run --detach --name kafk --link zookeeper:zookeeper ches/kafka`
+- Start Ground  
+`docker run --detach --name ground --publish=8080:8080 --link neo:neo --link kafk:kafk tarp/ground`  
 - Start git parsing script
 ```bash
-pip3 install requests kafka git
-python3 ground/plugins/github-plugin/parsegitlog.py
-```
+cd plugins/github-plugin
+docker run -it --rm \
+--name git \
+--link ground:ground \
+--link kafk:kafk \
+-v "$PWD":/usr/src/myapp -w /usr/src/myapp \
+python:alpine /bin/ash -c "apk add --update git; pip install gitpython requests kafka-python; python parsegitlog.py"
+```   
+
 - Use the ground [kafka API](http://www.ground-context.org/ground/api/#!/kafka/sendKafkaMessage) to POST an example webhook payload  
 ```bash 
 curl -X POST -H "Content-Type: application/json" -d <example_payload>  "http://localhost:8080/kafka/?topic=github&key=public-repo"`
 ```  
+**TODO: Provide example payload to send**
+- You can watch the kafka topic
+```bash
+docker run --rm \
+--link zookeeper:zookeeper \
+ches/kafka \
+kafka-console-consumer.sh --topic github --from-beginning --zookeeper zookeeper:2181
+```
 - Check [neo4j](http://localhost:7474) for the commits  
 ```java
 MATCH (n)
