@@ -21,7 +21,7 @@ docker run --detach --name neo --publish=7474:7474 \
   
 - Start hive
 ```bash
-docker run -it --link neo:neo --rm groundcontext/hive /bin/bash -c './bin/hive'
+docker run -it --link neo:neo --rm groundcontext/hive /bin/bash -c './bin/hive -hiveconf hive.root.logger=WARN,console'
 ```
 
 
