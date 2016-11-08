@@ -49,12 +49,12 @@ docker run --detach --name zookeeper jplock/zookeeper:3.4.6
 ```
 - Start Kafka  
 ```bash
-docker run --detach --name kafk --link zookeeper:zookeeper ches/kafka
+docker run --detach --name kafka --link zookeeper:zookeeper ches/kafka
 ```
 - Start Ground  
 ```bash
 docker run --detach --name ground --publish=8080:8080 \
---link neo:neo --link kafk:kafk tarp/ground
+--link neo:neo --link kafka:kafka tarp/ground
 ```
 - Start git parsing script
 ```bash
