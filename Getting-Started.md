@@ -69,13 +69,10 @@ docker run --detach --name ground --publish=8080:8080 \
 ```
 - Start git parsing script
 ```bash
-cd plugins/github-plugin
 docker run -it --rm \
---name git \
 --link ground:ground \
---link kafk:kafk \
--v "$PWD":/usr/src/myapp -w /usr/src/myapp \
-python:alpine /bin/ash -c "apk add --update git; pip install gitpython requests kafka-python; python parsegitlog.py"
+--link kafka:kafka \
+groundcontext/git /bin/ash -c "python parsegitlog.py"
 ```   
 
 - Use the ground [kafka API](http://www.ground-context.org/ground/api/#!/kafka/sendKafkaMessage) to emulate a github webhook from a repo  
