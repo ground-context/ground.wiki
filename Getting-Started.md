@@ -12,7 +12,18 @@ We've extended the `RawStore` interface to provide a `GroundStore` interface tha
 
 #### Set up
 
-**TODO: INSERT SETUP INSTRUCTIONS. DOCKER?**
+- [Install Docker](https://docs.docker.com/docker-for-mac/)  
+- Start neo4j (You might need to go to [neo4j](http://localhost:7474) and set your password to password)
+```bash
+docker run --detach --name neo --publish=7474:7474 \
+--publish=7687:7687 --volume=$HOME/neo4j/data:/data neo4j
+```  
+  
+- Start hive
+```bash
+docker run -it --link neo:neo --rm groundcontext/hive /bin/bash -c './bin/hive'
+```
+
 
 ### HDFS
 
