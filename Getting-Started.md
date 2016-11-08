@@ -67,7 +67,7 @@ docker run --detach --name kafka --link zookeeper:zookeeper ches/kafka
 docker run --detach --name ground --publish=8080:8080 \
 --link neo:neo --link kafka:kafka groundcontext/ground
 ```
-- Start git parsing script
+- Start git parsing container
 ```bash
 docker run -it --rm \
 --link ground:ground \
