@@ -73,7 +73,10 @@ docker run --detach --rm \
   sequenceiq/hadoop-docker
 ```
 Run the plugin script  
-`/tmp/target/ground-ingest-0.1-SNAPSHOT/bin/run_scheduler.sh`
+```bash
+bash -c "clear && docker exec -it hdfs bash"
+/tmp/target/ground-ingest-0.1-SNAPSHOT/bin/run_scheduler.sh
+```
 
 **TODO: create docker image with plugin installed and configured correctly, simplify commands**
 
