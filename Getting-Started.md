@@ -43,7 +43,12 @@ Create a topic "SampleTopic"
 ```bash
 bash -c "clear && docker exec -it kafka bash"
 unset JMX_PORT
-bin/kafka-topics.sh --create --topic SampleTopic --partitions 1 --replication-factor 1 --if-not-exists --zookeeper zookeeper:2181
+bin/kafka-topics.sh --create \
+  --topic SampleTopic \
+  --partitions 1 \
+  --replication-factor 1 \
+  --if-not-exists \
+  --zookeeper zookeeper:2181
 ```
 Start schema registry container  
 ```bash
@@ -59,7 +64,13 @@ docker run --detach \
 ```
 Start a hdfs container that has the plugin installed  
 ```bash
-docker run --detach --rm --name hdfs --volume=$HOME/github/ground/plugins/ground-ingest:/tmp --publish=9000:9000 --link kafka:kafka --link schema-registry:schema-registry sequenceiq/hadoop-docker
+docker run --detach --rm \
+  --name hdfs \
+  --volume=$HOME/github/ground/plugins/ground-ingest:/tmp \
+  --publish=9000:9000 \
+  --link kafka:kafka \
+  --link schema-registry:schema-registry \
+  sequenceiq/hadoop-docker
 ```
 Run the plugin script  
 `/tmp/target/ground-ingest-0.1-SNAPSHOT/bin/run_scheduler.sh`
