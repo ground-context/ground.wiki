@@ -1,7 +1,6 @@
 [Ground on dockerhub](https://hub.docker.com/u/groundcontext/)  
 [Docker files](https://github.com/tarpdalton/ground-d)  
-##Install Docker
-Docker for Mac is [here](https://docs.docker.com/docker-for-mac/)
+##[Install Docker](https://docs.docker.com/docker-for-mac/)
 
 #Containers  
 Run these docker commands in order.  
@@ -59,9 +58,15 @@ docker run --detach \
 ```
 
 #Plugins
-To see data being loaded into ground go to the neo4j container's web ui at http://localhost:7474/ 
-Change the password to password if it prompts you.  
-`MATCH (n) RETURN n;` is basically `SELECT *` in cypher.
+
+###Neo4j
+To see data being loaded into ground go to the neo4j container's web ui at http://localhost:7474/   
+Change the password to password if it prompts you.    
+To see all data  
+`MATCH (n) RETURN n;`   
+To delete all data  
+`match ()-[e]->() delete e;`  
+`match (n) delete n;`
 
 ###Git Plugin
 Send a fake github webhook to ground by running a curl command. This will populate ground with a github repo's commit DAG.
