@@ -1,0 +1,96 @@
+##Install Docker
+Docker for Mac is [here](https://docs.docker.com/docker-for-mac/)
+
+
+#Containers  
+Run these docker commands in order.  
+###Neo4J 
+```bash
+docker run --detach --name neo --publish=7474:7474 \
+  --publish=7687:7687 --volume=$HOME/neo4j/data:/data neo4j
+```
+
+###Zookeeper
+```bash
+docker run --detach --name zookeeper jplock/zookeeper:3.4.6
+```
+
+###Kafka
+```bash
+docker run --detach --name kafka --link zookeeper:zookeeper ches/kafka
+```
+
+###Ground + Hive Plugin
+```bash
+docker run --detach --name ground --publish 8080:8080 \
+  --link neo:neo --link kafka:kafka  groundcontext/hive \
+  /bin/bash -c 'java -jar /tmp/jars/ground-core-0.1-SNAPSHOT.jar server /tmp/jars/config.yml'
+```
+
+###Git Plugin
+```bash
+docker run --detach \
+  --link ground:ground \
+  --link kafka:kafka \
+  groundcontext/git /bin/ash -c "python parsegitlog.py"
+```
+
+###Schema Registry
+```bash
+docker run --detach --name schema-registry --publish 8082:8082 \
+  --link zookeeper:zookeeper \
+  --link kafka:kafka \
+  --hostname=schema-registry \
+  -e SCHEMA_REGISTRY_KAFKASTORE_CONNECTION_URL=zookeeper:2181 \
+  -e SCHEMA_REGISTRY_HOST_NAME=schema-registry \
+  -e SCHEMA_REGISTRY_LISTENERS=http://0.0.0.0:8082 \
+  confluentinc/cp-schema-registry:3.1.1
+```
+
+###HDFS Plugin
+```bash
+docker run --detach \
+  --name hdfs \
+  --volume=$HOME/github/ground/plugins/ground-ingest:/tmp/ground-ingest \
+  --link kafka:kafka \
+  --link schema-registry:schema-registry \
+  --link ground:ground \
+  groundcontext/hdfs
+```
+
+#Plugins
+To see data being loaded into ground go to the neo4j container's web ui at http://localhost:7474/ 
+Change the password to password if it prompts you.  
+`MATCH (n) RETURN n;` is basically `SELECT *` in cypher.
+
+###Git Plugin
+Send a fake github webhook to ground by running a curl command. This will populate ground with a github repo's commit DAG.
+```bash
+curl -X POST \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+-d '{"repository": {"git_url": "git://github.com/ground-context/ground.git"}}' \
+'http://localhost:8080/kafka?topic=github&key=ground'
+```  
+###Hive Plugin
+Login to the hive container and start the hive CLI. 
+```bash
+bash -c "clear && docker exec -it kafka bash"
+hive -hiveconf hive.root.logger=WARN,console
+```
+Create a database
+```sql
+CREATE DATABASE GROUNDTEST;
+```
+###HDFS Plugin
+Login to the hdfs container and run the gobblin pipeline
+```bash
+bash -c "clear && docker exec -it hdfs sh"
+./bin/run_scheduler.sh
+```
+It will pull metadata from the files stored in `hdfs://0.0.0.0:9000/user/root/input`. Stop the pipeline when it is done pulling the files and run
+```bash
+mv conf/jobConf/ground.pull conf/jobConf/zground.pull
+./bin/run_scheduler.sh
+```
+This will load the data into ground
