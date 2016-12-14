@@ -51,7 +51,6 @@ docker run --detach --name schema-registry --publish 8082:8082 \
 ```bash
 docker run --detach \
   --name hdfs \
-  --volume=$HOME/github/ground/plugins/ground-ingest:/tmp/ground-ingest \
   --link kafka:kafka \
   --link schema-registry:schema-registry \
   --link ground:ground \
