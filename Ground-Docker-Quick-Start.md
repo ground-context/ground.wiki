@@ -74,7 +74,7 @@ curl -X POST \
 ###Hive Plugin
 Login to the hive container and start the hive CLI. 
 ```bash
-docker exec -it kafka bash
+docker exec -it ground bash
 hive -hiveconf hive.root.logger=WARN,console
 ```
 Create a database
