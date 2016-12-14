@@ -70,7 +70,7 @@ curl -X POST \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 -d '{"repository": {"git_url": "git://github.com/ground-context/ground-context.github.io.git"}}' \
-'http://localhost:8080/kafka?topic=github&key=ground'
+'http://localhost:8080/kafka?topic=github&key=ground-context.github.io'
 ```  
 ###Hive Plugin
 Login to the hive container and start the hive CLI. 
