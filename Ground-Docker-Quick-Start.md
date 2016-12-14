@@ -75,7 +75,7 @@ curl -X POST \
 ###Hive Plugin
 Login to the hive container and start the hive CLI. 
 ```bash
-bash -c "clear && docker exec -it kafka bash"
+docker exec -it kafka bash
 hive -hiveconf hive.root.logger=WARN,console
 ```
 Create a database
@@ -85,7 +85,7 @@ CREATE DATABASE GROUNDTEST;
 ###HDFS Plugin
 Login to the hdfs container and run the gobblin pipeline
 ```bash
-bash -c "clear && docker exec -it hdfs sh"
+docker exec -it hdfs sh
 ./bin/run_scheduler.sh
 ```
 It will pull metadata from the files stored in `hdfs://0.0.0.0:9000/user/root/input`. Stop the pipeline when it is done pulling the files and run
@@ -93,4 +93,16 @@ It will pull metadata from the files stored in `hdfs://0.0.0.0:9000/user/root/in
 mv conf/jobConf/ground.pull conf/jobConf/zground.pull
 ./bin/run_scheduler.sh
 ```
-This will load the data into ground
+This will load the data into ground  
+###Kafka
+If you want to look at the data in kafka run these commands  
+```bash
+docker exec -it kafka bash
+unset JMX_PORT
+#list topics
+bin/kafka-topics.sh --zookeeper zookeeper:2181 --list
+#consume a topic
+bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic SampleTopic --from-beginning
+#write to a topic
+bin/kafka-console-producer.sh --broker-list localhost:9092 --topic SampleTopic
+```
