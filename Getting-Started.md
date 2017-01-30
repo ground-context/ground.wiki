@@ -1,26 +1,13 @@
-## Getting Started Scenario
-
-**TODO: EXPAND ON THIS** 
-
-1. Setup Ground server.
-2. Setup Kafka.
-3. Setup github repo.
-4. Setup Gobblin HDFS crawler.
-6. Add provided scripts and commit and push to Github.
-7. Add files to HDFS, wait till they're crawled (**how long does this take?**)
-8. Run ETL script to load files into Hive. (**how do we generate lineage?**)
-9. Run Hive query.
-10. Run Ground query script.
-11. Voilà data context.
+This page will guide you in getting ground (and it's plugins) running on docker. You can learn more about each plugin in the [wiki](https://github.com/ground-context/ground/wiki/Extending-Ground). 
 
 
+* [Ground docker images](https://hub.docker.com/u/groundcontext/)  
+* [Docker files repo](https://github.com/tarpdalton/ground-d)
 
-[Ground on dockerhub](https://hub.docker.com/u/groundcontext/)  
-[Docker files](https://github.com/tarpdalton/ground-d)  
-##[Install Docker](https://docs.docker.com/docker-for-mac/)
+You will first need to [install docker](https://docs.docker.com/docker-for-mac/) on your machine  
 
 #Containers  
-Run these docker commands in order.  
+These are all the containers you will need to run ground and it's plugins. Run these docker commands in order.  
 ###Neo4J 
 ```bash
 docker run --detach --name neo --publish=7474:7474 \
@@ -85,7 +72,7 @@ To delete all data
 `match ()-[e]->() delete e;`  
 `match (n) delete n;`
 
-###Git Plugin
+###[Git Plugin](https://github.com/ground-context/ground/wiki/Github-Plugin)
 Send a fake github webhook to ground by running a curl command. This will populate ground with a github repo's commit DAG.
 ```bash
 curl -X POST \
@@ -94,7 +81,7 @@ curl -X POST \
 -d '{"repository": {"git_url": "git://github.com/ground-context/ground-context.github.io.git"}}' \
 'http://localhost:8080/kafka?topic=github&key=ground-context.github.io'
 ```  
-###Hive Plugin
+###[Hive Plugin](https://github.com/ground-context/ground/wiki/Hive-Plugin)
 Login to the hive container and start the hive CLI. 
 ```bash
 docker exec -it ground bash
@@ -104,7 +91,7 @@ Create a database
 ```sql
 CREATE DATABASE GROUNDTEST;
 ```
-###HDFS Plugin
+###[HDFS Plugin](https://github.com/ground-context/ground/wiki/HDFS-Plugin)
 Login to the hdfs container and run the gobblin pipeline
 ```bash
 docker exec -it hdfs sh
@@ -128,3 +115,19 @@ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic SampleTo
 #write to a topic
 bin/kafka-console-producer.sh --broker-list localhost:9092 --topic SampleTopic
 ```
+
+
+## Getting Started Scenario
+
+**TODO: EXPAND ON THIS** 
+
+1. Setup Ground server.
+2. Setup Kafka.
+3. Setup github repo.
+4. Setup Gobblin HDFS crawler.
+6. Add provided scripts and commit and push to Github.
+7. Add files to HDFS, wait till they're crawled (**how long does this take?**)
+8. Run ETL script to load files into Hive. (**how do we generate lineage?**)
+9. Run Hive query.
+10. Run Ground query script.
+11. Voilà data context.
