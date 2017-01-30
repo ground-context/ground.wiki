@@ -25,12 +25,23 @@ docker build --tag groundcontext/git .
 # Tag image
 docker tag groundcontext/git groundcontext/git:<commitHash>
 # Push image
-docker push groundcontext/git:649d9b3acb49d7fc6b6e730c1d62fe6d874401ea
+docker push groundcontext/git:<commitHash>
 docker push groundcontext/git
 ```
 ### HDFS Plugin Image
 ```bash
+# Build image
+cd ground-d
+unzip ../ground/plugins/ground-ingest/target/ground-ingest-plugin-0.1-SNAPSHOT-bin.zip -d hdfs/
+cd hdfs
+docker build --tag groundcontext/hdfs .
+# Tag image
+docker tag groundcontext/hdfs groundcontext/hdfs:<commitHash>
+# Push image
+docker push groundcontext/hdfs:<commitHash>
+docker push groundcontext/hdfs
 ```
+
 ### Plain Ground Image
 ```bash
 # Create image
