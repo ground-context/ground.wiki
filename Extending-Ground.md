@@ -5,3 +5,9 @@ Dealing with Ground's concept of versioned Nodes and Edges can understandably re
 We recommend using these scripts both as starting points for your own use cases as well as templates to follow for developing your own. 
 
 If you do write such a script and would like to share back with the community, we'd be very excited to have any contributions you'd like to make!
+
+
+
+
+
+Ground provides a simple set of interactions via a REST API. You can find the full API documentation [here](http://www.ground-context.org/ground/api/). To help familiarize new users with Ground, we've developed integrations with a few of the most common tools that generate consumable metadata. In particular, we've built integrations with [Hive](http://hive.apache.org), [HDFS](http://hadoop.apache.org/), and [Github](https://github.com). We are capturing file system metadata from HDFS, relational catalog metadata from Hive, and commit history metadata from git / GitHub.
