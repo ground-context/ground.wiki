@@ -44,15 +44,14 @@ docker push groundcontext/hdfs
 
 ### Plain Ground Image
 ```bash
-# Create image
-cd /Users/gfz081/github/ground/ground-core
+# Build image
+cd ground-core
 mvn clean package docker:build -DskipTests
 # Tag image
-docker tag <imageID> groundcontext/ground
 docker tag groundcontext/ground groundcontext/ground:<commitHash>
 # Push image
-docker push groundcontext/ground
 docker push groundcontext/ground:<commitHash>
+docker push groundcontext/ground
 ```
 
 # Generating/Updating the swagger docs
