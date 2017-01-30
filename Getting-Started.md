@@ -86,6 +86,7 @@ curl -X POST \
 Login to the hive container and start the hive CLI. 
 ```bash
 docker exec -it ground bash
+# Start hive cli
 hive -hiveconf hive.root.logger=WARN,console
 ```
 Create a database
