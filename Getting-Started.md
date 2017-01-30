@@ -117,7 +117,7 @@ unset JMX_PORT
 #list topics
 bin/kafka-topics.sh --zookeeper zookeeper:2181 --list
 #consume a topic
-bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic SampleTopic --from-beginning
+bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic github --from-beginning
 #write to a topic
 bin/kafka-console-producer.sh --broker-list localhost:9092 --topic SampleTopic
 ```
