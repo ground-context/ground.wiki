@@ -1,5 +1,3 @@
-Welcome to the Ground wiki!
-
 * [[Getting Started|Getting-Started]]
 * [API Documentation](http://www.ground-context.org/ground/api/)
 * [[Extending Ground|Extending-Ground]]
