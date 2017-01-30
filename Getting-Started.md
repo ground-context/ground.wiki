@@ -112,6 +112,7 @@ This will load the data into ground
 If you want to look at the data in kafka run these commands  
 ```bash
 docker exec -it kafka bash
+# unset env variable
 unset JMX_PORT
 #list topics
 bin/kafka-topics.sh --zookeeper zookeeper:2181 --list
