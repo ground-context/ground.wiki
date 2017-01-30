@@ -1,3 +1,20 @@
+## Getting Started Scenario
+
+**TODO: EXPAND ON THIS** 
+
+1. Setup Ground server.
+2. Setup Kafka.
+3. Setup github repo.
+4. Setup Gobblin HDFS crawler.
+6. Add provided scripts and commit and push to Github.
+7. Add files to HDFS, wait till they're crawled (**how long does this take?**)
+8. Run ETL script to load files into Hive. (**how do we generate lineage?**)
+9. Run Hive query.
+10. Run Ground query script.
+11. Voilà data context.
+
+
+
 [Ground on dockerhub](https://hub.docker.com/u/groundcontext/)  
 [Docker files](https://github.com/tarpdalton/ground-d)  
 ##[Install Docker](https://docs.docker.com/docker-for-mac/)
