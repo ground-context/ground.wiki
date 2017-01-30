@@ -64,14 +64,15 @@ docker run --detach \
 #Plugins
 
 ###Neo4j
-To see data being loaded into ground go to the neo4j container's web ui at http://localhost:7474/   
+To see data being loaded into ground go to the neo4j container's web ui at http://localhost:7474/    
 Change the password to password if it prompts you.    
-To see all data  
-`MATCH (n) RETURN n;`   
-To delete all data  
-`match ()-[e]->() delete e;`  
-`match (n) delete n;`
-
+```bash 
+# To see all data  
+MATCH (n) RETURN n;   
+# To delete all data  
+match ()-[e]->() delete e;  
+match (n) delete n;
+```
 ###[Git Plugin](https://github.com/ground-context/ground/wiki/Github-Plugin)
 Send a fake github webhook to ground by running a curl command. This will populate ground with a github repo's commit DAG.
 ```bash
