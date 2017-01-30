@@ -12,11 +12,21 @@ docker build --tag groundcontext/hive
 # Tag image
 docker tag groundcontext/hive groundcontext/hive:<commitHash>
 # Push image
-docker push groundcontext/hive:649d9b3acb49d7fc6b6e730c1d62fe6d874401ea
+docker push groundcontext/hive:<commitHash>
 docker push groundcontext/hive
 ```
 ### Github Plugin Image
 ```bash
+# Build image
+cd ground-d
+cp ../ground/plugins/github-plugin/* git
+cd git
+docker build --tag groundcontext/git .
+# Tag image
+docker tag groundcontext/git groundcontext/git:<commitHash>
+# Push image
+docker push groundcontext/git:649d9b3acb49d7fc6b6e730c1d62fe6d874401ea
+docker push groundcontext/git
 ```
 ### HDFS Plugin Image
 ```bash
