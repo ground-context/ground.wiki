@@ -1,8 +1,19 @@
 # Docker images
 [This repo](https://github.com/tarpdalton/ground-d) has the Dockerfiles  
-***TODO: Move into ground project or org***
+***TODO: Move dockerfiles into ground project or ground org***
 ### Hive Plugin Image
 ```bash
+# Build image 
+cd ground-d
+cp ../ground/ground-core/target/ground-core-0.1-SNAPSHOT.jar hive/
+cp ../ground/plugins/hive-plugin/target/ground-hive-plugin-0.1-SNAPSHOT.jar hive/
+cd hive
+docker build --tag groundcontext/hive
+# Tag image
+docker tag groundcontext/hive groundcontext/hive:<commitHash>
+# Push image
+docker push groundcontext/hive:649d9b3acb49d7fc6b6e730c1d62fe6d874401ea
+docker push groundcontext/hive
 ```
 ### Github Plugin Image
 ```bash
