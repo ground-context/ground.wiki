@@ -63,8 +63,11 @@ docker run --detach \
 
 #Plugins
 
+### API
+You can access the API swagger ui at [http://localhost:8080/swagger](http://localhost:8080/swagger)
+
 ###Neo4j
-To see data being loaded into ground go to the neo4j container's web ui at http://localhost:7474/    
+To see data being loaded into ground go to the neo4j container's web ui at [http://localhost:7474/](http://localhost:7474/)    
 Change the password to password if it prompts you.    
 ```bash 
 # To see all data  
