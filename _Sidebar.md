@@ -5,5 +5,5 @@
  * [[Github Plugin|Github-Plugin]]
  * [[HDFS Plugin|HDFS-Plugin]]
 * [Existing Issues](https://github.com/ground-context/ground/issues)
-* [Contribution Guidelines](https://github.com/ground-context/ground/blog/master/CONTRIBUTING.md)
+* [Contribution Guidelines](https://github.com/ground-context/ground/blob/master/CONTRIBUTING.md)
 * [[The Ground Metamodel|Ground-Metamodel]]
