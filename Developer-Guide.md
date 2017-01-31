@@ -8,7 +8,7 @@ cd ground-d
 cp ../ground/ground-core/target/ground-core-0.1-SNAPSHOT.jar hive/
 cp ../ground/plugins/hive-plugin/target/ground-hive-plugin-0.1-SNAPSHOT.jar hive/
 cd hive
-docker build --tag groundcontext/hive
+docker build --tag groundcontext/hive .
 # Tag image
 docker tag groundcontext/hive groundcontext/hive:<commitHash>
 # Push image
