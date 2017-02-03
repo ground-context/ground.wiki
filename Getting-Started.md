@@ -1,8 +1,8 @@
 This page will guide you in getting ground (and it's plugins) running on docker. You can learn more about each plugin in the [wiki](https://github.com/ground-context/ground/wiki/Extending-Ground). 
 
 
-* [Ground docker images](https://hub.docker.com/u/groundcontext/)  
-* [Docker files repo](https://github.com/tarpdalton/ground-d)
+* [Docker Images](https://hub.docker.com/u/groundcontext/)  
+* [Dockerfiles](https://github.com/tarpdalton/ground-d)
 
 You will first need to [install docker](https://docs.docker.com/docker-for-mac/) on your machine  
 
