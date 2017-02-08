@@ -116,6 +116,10 @@ docker exec -it kafka bash
 unset JMX_PORT
 #list topics
 bin/kafka-topics.sh --zookeeper zookeeper:2181 --list
+# check topic's current config
+bin/kafka-configs.sh --zookeeper zookeeper:2181 --describe --entity-type topics --entity-name github
+# change topic retention time (simple way to clear topic)
+bin/kafka-configs.sh --zookeeper zookeeper:2181 --alter --entity-type topics --entity-name github --add-config retention.ms=1000 
 #consume a topic
 bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic github --from-beginning
 #write to a topic
