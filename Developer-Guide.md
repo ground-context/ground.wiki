@@ -19,7 +19,7 @@ docker push groundcontext/hive
 ```bash
 # Build image
 cd ground-d
-cp ../ground/plugins/github-plugin/* git
+cp ../ground/plugins/github-plugin/parsegitlog.py git/
 cd git
 docker build --tag groundcontext/git .
 # Tag image
