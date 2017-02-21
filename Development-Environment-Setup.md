@@ -1,4 +1,4 @@
-## Prerequisites
+### Prerequisites
 
 If you are working on Ground Core, you will need the following systems installed and running in order to run the whole test suite.
 
