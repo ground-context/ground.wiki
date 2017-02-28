@@ -11,7 +11,7 @@ If you are working on Ground Core, you will need the following systems installed
 
 1. `createuser ground`
 2. `createdb ground` 
-3. In `ground-core/scripts/postgres`, run `python2.7 postgres_setup.py {username} {dbName}`. The server environment is set to use `ground/ground` but can be changed in `conf/config.yml`. The test environment is set to use `test/test` and can be changed in `ground-core/src/test/java/edu/berkeley/ground/api/PostgresTest.java`. 
+3. In `ground-core/scripts/postgres`, run `python2.7 postgres_setup.py {username} {dbName}`. The server environment is set to use `ground/ground` (i.e., you would run `python2.7 postgres_setup.py ground ground`) but can be changed in `conf/config.yml`. The test environment is set to use `test/test` and can be changed in `ground-core/src/test/java/edu/berkeley/ground/api/PostgresTest.java`. 
 
 **NOTE**: To run tests with the default configuration, you will need to run `createuser test` and `createdb test` as well.
 
