@@ -17,7 +17,7 @@ If you are working on Ground Core, you will need the following systems installed
 
 ### Cassandra set-up
 
-1. `cqlsh -e "CREATE KEYSPACE ground { 'class' : 'SimpleStrategy', 'replication_factor' :1 };;"`
+1. `cqlsh -e "CREATE KEYSPACE ground { 'class' : 'SimpleStrategy', 'replication_factor' :1 };"`
 2. In `ground-core/scripts/cassandra`, run `python2.7 cassandra_setup.py {keyspaceName}`. The server environment is set to use the `ground` keyspace but can be changed in `conf/config.yml`. The test environment is set to use the `test` keyspace and can be changed in `ground-core/src/test/java/edu/berkeley/ground/api/CassandraTest.java`.
 
 ### Neo4j set-up
